@@ -37,13 +37,13 @@ function kresek(parent, { x = 0, y = 0, z = 0, color = '#e98aa8', rotY = 0, tag 
 }
 // stack of nota slips (one box, striped edge texture); grows by scale.y
 function notaStack(parent, { x = 0, y = 0, z = 0 } = {}) {
-  const side = canvasTex(64, 256, (c, w, h) => { c.fillStyle = '#f6f1e2'; c.fillRect(0, 0, w, h); for (let i = 0; i < h; i += 4) { c.fillStyle = i % 12 ? '#e2d8bf' : '#d88a8a'; c.fillRect(0, i, w, 1); } });
+  const side = canvasTex(64, 256, (c, w, h) => { c.fillStyle = '#f6f1e2'; c.fillRect(0, 0, w, h); for (let i = 0; i < h; i += 32) { c.fillStyle = i % 96 ? '#ece3cc' : '#e4b4a8'; c.fillRect(0, i, w, 10); } });
   side.wrapS = side.wrapT = THREE.RepeatWrapping;
-  const top = canvasTex(128, 96, (c, w, h) => { c.fillStyle = '#fbf8ef'; c.fillRect(0, 0, w, h); c.fillStyle = '#c03a3a'; c.fillRect(0, 0, w, 18); c.fillStyle = '#444'; for (let r = 0; r < 4; r++) c.fillRect(14, 30 + r * 15, 70 + (r % 2) * 25, 5); });
+  const top = canvasTex(128, 96, (c, w, h) => { c.fillStyle = '#fbf8ef'; c.fillRect(0, 0, w, h); c.fillStyle = '#c03a3a'; c.fillRect(0, 0, w, 18); c.fillStyle = '#444'; for (let r = 0; r < 3; r++) c.fillRect(14, 32 + r * 20, 70 + (r % 2) * 25, 9); });
   const sm = new THREE.MeshLambertMaterial({ map: side }), tm = new THREE.MeshLambertMaterial({ map: top });
   const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
   const m = new THREE.Mesh(new THREE.BoxGeometry(0.17, 1, 0.12), [sm, sm, tm, sm, sm, sm]); m.position.y = 0.5; m.castShadow = true; m.receiveShadow = true; g.add(m);
-  g.setH = (h) => { g.scale.y = Math.max(0.004, h); side.repeat.set(1, Math.max(0.05, h * 4)); };
+  g.setH = (h) => { g.scale.y = Math.max(0.004, h); side.repeat.set(1, Math.max(0.05, h)); };
   return g;
 }
 // front-loading washing machine with a spinning drum
@@ -53,7 +53,8 @@ function washer(parent, { x = 0, z = 0, rotY = 0, color = '#f2f2ee' } = {}) {
   S.box(g, 0.56, 0.1, 0.02, '#cfd4da', 0, 0.77, 0.3, { ink: false });
   [[-0.18, '#3a8ad0'], [-0.1, '#e0a030'], [0.16, '#d04040']].forEach(([bx, c]) => S.box(g, 0.04, 0.04, 0.015, c, bx, 0.77, 0.318, { ink: false }));
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 12, 40), S.mat('#8a929c', { surface: 'metal' })); ring.position.set(0, 0.4, 0.31); ring.castShadow = true; g.add(ring);
-  const drumTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#26323f'; c.fillRect(0, 0, w, h); const cols = ['#e04a5a', '#f0c040', '#4aa0e0', '#f4f4f0', '#5ab070'];
+  const drumTex = canvasTex(256, 256, (c, w, h) => { const gr = c.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, '#5a7088'); gr.addColorStop(1, '#1c2632'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) { c.fillStyle = `hsla(${(i * 47) % 360},65%,${45 + (i % 4) * 8}%,0.55)`; c.beginPath(); c.arc(128 + Math.cos(i * 2.3) * (20 + i * 2.2), 128 + Math.sin(i * 2.3) * (20 + i * 2.2), 8 + (i % 5) * 3, 0, 7); c.fill(); } const cols = ['#e04a5a', '#f0c040', '#4aa0e0', '#f4f4f0', '#5ab070'];
     for (let i = 0; i < 9; i++) { c.fillStyle = cols[i % cols.length]; c.beginPath(); c.ellipse(128 + Math.cos(i * 0.7) * 55, 128 + Math.sin(i * 0.7) * 55, 46, 24, i, 0, 7); c.fill(); }
     c.fillStyle = 'rgba(190,225,255,0.25)'; c.beginPath(); c.ellipse(95, 80, 60, 28, -0.6, 0, 7); c.fill(); });
   const drum = new THREE.Mesh(new THREE.CircleGeometry(0.16, 40), new THREE.MeshLambertMaterial({ map: drumTex })); drum.position.set(0, 0.4, 0.305); g.add(drum);
@@ -79,6 +80,8 @@ S.shelf(HOME, { x: 1.85, z: -1.3, w: 0.8, h: 1.6, rotY: -Math.PI / 2, color: '#8
 S.calendar(HOME, { x: 0.0, y: 1.75, z: -2.075, w: 0.36, h: 0.48 });
 S.sign(HOME, { x: -1.2, y: 1.55, z: -2.07, w: 0.5, h: 0.32, text: ['RUMAH', 'KITA'], bg: '#fdf3df', fg: '#8e2f45', frame: '#8a6446' });
 S.plant(HOME, { x: 1.5, z: -1.85, s: 0.8, pot: '#c46a44' });
+S.clothesline(HOME, { x: 0.9, z: -1.2, len: 1.6, h: 1.55, cloths: ['#d84a8a', '#4ab0e0', '#f2c93a', '#6ac06a', '#8a5ad8'], seed: 3 });   // indoor drying rack: the machine is used for other things
+S.box(HOME, 1.4, 0.015, 0.9, '#3f7ad0', 0.2, 0.0085, 0.4, { surface: 'cloth', ink: false });   // rug
 S.door(HOME, { x: -2.17, z: 0.6, rotY: Math.PI / 2, color: '#7a5038' });
 S.box(HOME, 0.8, 0.02, 0.5, '#c94a3a', -1.3, 0.011, 0.6, { surface: 'cloth', ink: false });   // door mat
 S.ground(scene, { x: 0, z: 5.1, w: 4.4, d: 6, kind: 'tiles', color: '#d8d0c4' });   // floor continues toward the camera
@@ -97,9 +100,16 @@ S.box(L, 0.12, 0.08, 0.02, '#2a3a2a', 1.25, COUNTER_TOP + 0.1, -1.07, { ink: fal
 S.sign(L, { x: -1.3, y: 2.75, z: -2.27, w: 2.0, h: 0.5, text: ['LAUNDRY WANGI'], bg: '#f6c2cf', fg: '#7a1f3a', frame: '#7a1f3a' });
 S.sign(L, { x: 1.2, y: 2.15, z: -2.27, w: 1.0, h: 0.62, text: ['CUCI KERING', 'SETRIKA', 'Rp6.500 / KG'], bg: '#fffaf0', fg: '#2a4a7a', frame: '#2a4a7a' });
 S.clock(L, { x: 0.3, y: 2.4, z: -2.255, r: 0.18, hours: 8, minutes: 40 });
-const KOP = S.sign(L, { x: -2.57, y: 1.55, z: -0.6, rotY: Math.PI / 2, w: 0.56, h: 0.74,
+S.box(L, 0.02, 1.15, 1.4, '#b8844e', -2.58, 1.55, -0.6, { surface: 'wood' });   // cork notice board, 1 cm off the wall
+[[-1.08, 1.88, ['LES MENGAJI', 'SORE HARI'], '#e8f4d8', '#2f6a3a'], [-1.08, 1.22, ['DIJUAL', 'KUE BASAH'], '#ffe2a8', '#8a4a1a'], [-0.12, 1.88, ['SENAM', 'MINGGU PAGI'], '#d8e8ff', '#2a4a8a'], [-0.12, 1.22, ['KERJA BAKTI', 'RT 05'], '#ffd8e0', '#8a1f3a']].forEach(([fz, fy, tx, bg, fg]) =>
+  S.sign(L, { x: -2.54, y: fy, z: fz, rotY: Math.PI / 2, w: 0.3, h: 0.24, text: tx, bg, fg, frame: fg }));
+const KOP = S.sign(L, { x: -2.54, y: 1.55, z: -0.6, rotY: Math.PI / 2, w: 0.56, h: 0.74,
   text: ['KOPERASI MAJU BERSAMA', 'SYARAT PINJAMAN', 'MODAL USAHA:', 'MINIMAL 90 NOTA', 'SEBULAN'], bg: '#fbfaf4', fg: '#22324a', frame: '#c03a3a' });
 S.sign(L, { x: -2.57, y: 1.7, z: 0.6, rotY: Math.PI / 2, w: 0.5, h: 0.36, text: ['HARAP', 'ANTRE'], bg: '#fff1c2', fg: '#7a3a1a', frame: '#7a3a1a' });
+S.clothesline(L, { x: -1.3, z: -1.45, len: 2.3, h: 2.15, cloths: ['#e85a6a', '#f2c93a', '#4aa0d8', '#7ac06a', '#f4f4ee', '#c86ad8'], seed: 8 });   // dried orders hanging over the machines
+S.sign(L, { x: -2.57, y: 2.25, z: 1.15, rotY: Math.PI / 2, w: 0.42, h: 0.3, text: ['WIFI', 'GRATIS'], bg: '#5ab0e0', fg: '#ffffff', frame: '#2a5a8a' });
+S.calendar(L, { x: -2.583, y: 1.55, z: -1.65, rotY: Math.PI / 2, w: 0.34, h: 0.46 });
+S.bunting(L, { a: [-2.55, 3.1, -1.2], b: [2.55, 3.1, -1.2], sag: 0.3, seed: 12 });   // grand-opening flags, still up after two months
 S.shopShelf(L, { x: 2.35, z: -1.4, w: 1.2, h: 1.9, rows: 4, rotY: -Math.PI / 2, color: '#9a7050', seed: 13 });
 S.plant(L, { x: 2.2, z: 1.6, s: 0.9, pot: '#5a7a9a' });
 [[-2.2, 1.0], [-2.2, 1.6]].forEach(([cx, cz]) => S.chair(L, { x: cx, z: cz, rotY: Math.PI / 2, color: '#d04848' }));
@@ -147,8 +157,9 @@ const LAUC = { mode: 'interior', center: [100, 0, -0.3], size: 6, sky: false };
 const OUTC = { mode: 'pagi', center: [200, 0, -1.5], size: 9 };
 
 // 1 "Di rumahku ada mesin cuci." Ibu walks past the washer with a bag
-shot(0.0, 2.1, { ...HOMEC, cam: () => S.frameShot(ibuHome, 'full', { az: 0.15, fov: 40, x: 0.55, push: 0.05 }),
-  act: (t, u) => { ibuHome.root.position.set(1.0 - u * 1.3, 0, -0.6); ibuHome.setPose({ expr: 'neutral', armR: 'hold', prop: bagPink, walk: t * 7, yaw: -Math.PI / 2 }).update(t, 1);
+let cam1 = null;   // static camera: a camera that follows the walk makes the floor grout shimmer
+shot(0.0, 2.1, { ...HOMEC, cam: () => (cam1 ??= (() => { const p = ibuHome.root.position.clone(); ibuHome.root.position.set(0.35, 0, -0.6); const c = S.frameShot(ibuHome, 'full', { az: 0.15, fov: 44, x: 0.5, push: 0 }); ibuHome.root.position.copy(p); return c; })()),
+  act: (t, u) => { ibuHome.root.position.set(0.35, 0, -0.6); ibuHome.setPose({ expr: 'neutral', armR: 'hold', prop: bagPink, yaw: -Math.PI / 2 }).update(t, 1);
     aku.root.position.set(-1.9, 0, 0.6); aku.setPose({ expr: 'suspicious', yaw: 0.9 }).update(t, 2); } });
 // 2 "Masih bagus," insert washer
 shot(2.1, 3.3, { ...HOMEC, focus: () => [WM], blur: 7, cam: { from: [-0.55, 1.0, -0.35], to: [-1.2, 0.5, -1.7], fov: 40, push: 0.1 } });
@@ -165,10 +176,10 @@ shot(11.5, 14.0, { ...HOMEC, cam: () => S.frameShot(aku, 'medium', { az: 0.5, el
   act: (t) => { aku.root.position.set(-0.6, 0, -1.2); aku.setPose({ expr: 'suspicious', armL: 'chin', armR: 'hip', yaw: -0.9 }).update(t, 2); } });
 // 7 "Aku colok. Menyala. Berputar." low angle insert, the drum spins
 shot(14.0, 16.0, { ...HOMEC, cam: { from: [-0.9, 0.3, -0.55], to: [-1.2, 0.42, -1.7], fov: 44, push: 0.08 },
-  act: (t) => { WM.userData.drum.rotation.z = t > 14.9 ? -(t - 14.9) * 9 : 0; } });
+  act: (t) => { WM.userData.drum.rotation.z = t > 14.9 ? -(t - 14.9) * 2.5 : 0; } });
 // 8 "Normal." narrator shrugs
 shot(16.0, 17.4, { ...HOMEC, focus: () => [aku.root], blur: 4, cam: () => S.frameShot(aku, 'close', { az: -0.35, fov: 30, push: 0.06 }),
-  act: (t) => { WM.userData.drum.rotation.z = -(t - 14.9) * 9; aku.root.position.set(-0.6, 0, -1.2); aku.setPose({ expr: 'surprised', armL: 'open', armR: 'open', yaw: 0.2 }).update(t, 2); } });
+  act: (t) => { WM.userData.drum.rotation.z = -(t - 14.9) * 2.5; aku.root.position.set(-0.6, 0, -1.2); aku.setPose({ expr: 'surprised', armL: 'open', armR: 'open', yaw: 0.2 }).update(t, 2); } });
 // 9 "Ibu selalu bilang, dipisah ya, tiga plastik," two-shot at the counter
 shot(17.4, 20.5, { ...LAUC, cam: () => S.frameShot([ibu, buRah], 'medium', { az: 0.35, fov: 34, push: 0.06 }),
   act: (t) => { ibu.setPose({ expr: Math.floor(t * 5) % 2 ? 'talk' : 'smile', armL: 'down', armR: 'point', yaw: Math.PI / 2 }).update(t, 4);
@@ -179,18 +190,19 @@ shot(20.5, 22.8, { ...LAUC, focus: () => BAGS, blur: 8, cam: { from: [100.55, 1.
 shot(22.8, 25.3, { ...LAUC, cam: () => S.frameShot([ar1, ar2, ar3], 'wide', { az: 0.2, fov: 44, elev: 0.12, push: 0.05 }),
   act: (t) => { [ar1, ar2, ar3].forEach((a, i) => a.setPose({ expr: ['smile', 'neutral', 'smile'][i], armR: 'hold', prop: bagProp(pcol[i]), yaw: Math.PI / 2 - 0.15 }).update(t, 6 + i)); } });
 // 12 "Semuanya bawa tiga plastik." low angle along the queue
-shot(25.3, 27.0, { ...LAUC, cam: () => S.frameShot([ar2, ar1], 'full', { az: 0.75, fov: 40, elev: -0.18, push: 0.06 }),
+shot(25.3, 27.0, { ...LAUC, cam: () => S.frameShot([ar2, ar1], 'full', { az: 0.75, fov: 40, elev: -0.18, push: 0 }),
   act: (t) => { [ar1, ar2, ar3].forEach((a, i) => a.setPose({ expr: 'neutral', armR: 'hold', armL: 'hold', prop: bagProp(pcol[i]), propHand: i % 2 ? 'L' : 'R', yaw: Math.PI / 2 - 0.15 }).update(t, 6 + i)); } });
 // 13 "Semuanya bilang, dipisah ya," over the shoulder on arisan1
 shot(27.0, 29.3, { ...LAUC, focus: () => [ar1.root], blur: 5, cam: () => S.frameShot(ar1, 'close', { az: 1.0, fov: 30, x: 0.45, push: 0.06 }),
   act: (t) => { ar1.setPose({ expr: Math.floor(t * 5) % 2 ? 'talk' : 'smile', armL: 'down', armR: 'point', yaw: Math.PI / 2 - 0.15 }).update(t, 6);
     buRah.setPose({ expr: 'smile', armL: 'clasp', armR: 'clasp', yaw: -Math.PI / 2 }).update(t, 5); } });
 // 14 "menempel di dinding, kertas dari koperasi." the paper in its corner of the wall
-shot(29.3, 32.5, { ...LAUC, cam: { from: [98.6, 1.6, 0.9], to: [97.43, 1.5, -0.6], fov: 44, push: 0.1 } });
+shot(29.3, 32.5, { ...LAUC, cam: { from: [98.6, 1.6, 0.9], to: [97.46, 1.5, -0.6], fov: 44, push: 0.1 } });
 // 15 "Syarat pinjaman modal, minimal sembilan puluh nota sebulan." closer
-shot(32.5, 36.5, { ...LAUC, cam: { from: [99.1, 1.55, -0.45], to: [97.43, 1.52, -0.6], fov: 38, push: 0.1 } });
+shot(32.5, 36.5, { ...LAUC, cam: { from: [99.1, 1.85, 0.2], to: [97.46, 1.45, -0.62], fov: 42, push: 0.08 },   // over a reader's shoulder: the paper among the flyers
+  act: (t) => { ar2.root.position.set(98.05, 0, 0.45); ar2.setPose({ expr: 'surprised', armL: 'down', armR: 'point', yaw: -Math.PI / 2 - 0.5 }).update(t, 7); } });
 // 16 "Bu Rah baru buka dua bulan." Bu Rah behind the counter
-shot(36.5, 38.5, { ...LAUC, cam: () => S.frameShot(buRah, 'medium', { az: -1.2, fov: 34, push: 0.06 }),
+shot(36.5, 38.5, { ...LAUC, cam: () => S.frameShot(buRah, 'medium', { az: 0.45, fov: 34, push: 0 }),
   act: (t) => buRah.setPose({ expr: 'worried', armL: 'clasp', armR: 'scratch', yaw: -Math.PI / 2 + 0.3 }).update(t, 5) });
 // 17 "Notanya selalu kurang." high angle insert: a thin nota pad
 shot(38.5, 40.1, { ...LAUC, focus: () => [NOTA], blur: 7, cam: { from: [100.8, 1.6, 1.25], to: [101.2, 1.05, 0.55], fov: 36, push: 0.08 },
@@ -203,7 +215,7 @@ shot(42.9, 45.9, { ...LAUC, cam: () => S.frameShot([ar3, ibu], 'wide', { az: 0.1
     ibu.setPose({ expr: 'happy', armL: 'clasp', armR: 'clasp', yaw: Math.PI / 2 }).update(t, 4); buRah.setPose({ expr: 'happy', armL: 'hold', armR: 'hold', yaw: -Math.PI / 2 }).update(t, 5); } });
 // 20 "Seratus dua puluh nota." the pile grows
 shot(45.9, 47.6, { ...LAUC, focus: () => [NOTA], blur: 7, cam: { from: [100.6, 1.5, 1.4], to: [101.2, 1.18, 0.55], fov: 38, push: 0.08 },
-  act: (t, u) => NOTA.setH(0.06 + u * 0.3) });
+  act: (t, u) => NOTA.setH(0.06 + Math.floor(u * 8) / 8 * 0.3) });   // grows in steps: a smoothly rising top face shimmers
 // 21 "Jadi Ibu bukan bayar orang buat mencuci." narrator at the door understands
 shot(47.6, 50.5, { ...LAUC, focus: () => [akuL.root], blur: 5, cam: () => S.frameShot(akuL, 'close', { az: 0.55, fov: 30, push: 0.07 }),
   act: (t) => akuL.setPose({ expr: t < 48.8 ? 'surprised' : 'smile', armL: 'down', armR: t < 48.8 ? 'mouth' : 'down', yaw: 0.9 }).update(t, 2) });
@@ -216,6 +228,7 @@ window.renderFrame = (f) => {
   const t = f / FPS, sh = SH.find((s) => t >= s.a && t < s.b) ?? SH[SH.length - 1], u = Math.min(1, (t - sh.a) / (sh.b - sh.a));
   if (t < 38.5) NOTA.setH(0.025);
   ibuHome.root.visible = t < 2.1;
+  ar2.root.position.set(98.8, 0, 0.55);
   st.setMode(sh.mode, { center: sh.center, size: sh.size, sky: sh.sky ?? true });
   sh.act?.(t, u);
   S.shotCam(st.camera, typeof sh.cam === 'function' ? sh.cam() : sh.cam, u);
