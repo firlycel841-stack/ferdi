@@ -708,7 +708,7 @@ if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dSc
           (diputar sekali dari detik 0; loop:true untuk mengulang, pudar:<dtk> untuk pudar akhir, bawaan 1.8)
    loops: suara suasana yang diulang di satu rentang [{src, from, to, vol}] (pudar masuk .5, keluar .7 dtk)
    Panduan lengkap: references/suara-elevenlabs.md */
-window.AUDIO_PLAN = { music: {src:'assets/audio/music.mp3',vol:.3,pudar:1.5},   // BGM dari user, ±10 dB di bawah VO
+window.AUDIO_PLAN = { music: {src:'assets/audio/music.mp3',vol:.55,pudar:1.5},   // BGM dari user, ±6 dB di bawah VO
   vo: [{at:.3,src:'assets/audio/vo-rekaman.mp3',vol:1}],   // rekaman utuh: waktu video = waktu rekaman + .3
   sfx: [{at:3.9,src:'assets/audio/sfx-whoosh.mp3',vol:.4},{at:8.4,src:'assets/audio/sfx-whoosh.mp3',vol:.4},{at:11.95,src:'assets/audio/sfx-poof.mp3',vol:.8},
     ...JUAL.map(at=>({at,src:'assets/audio/sfx-ding.mp3',vol:.25})),
