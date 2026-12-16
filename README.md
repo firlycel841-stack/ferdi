@@ -9,6 +9,8 @@ Repo ini berisi skill Claude Code tingkat proyek. Skill di `.claude/skills/` oto
 | ponytail | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `ponytail-task-to-pr` |
 | archify | `archify`, `archify-pr` |
 | claude-code | marketplace `claude-code-plugins` terdaftar di `.claude/settings.json`; pasang plugin lewat `/plugin` |
+| ECC | marketplace `ecc` (github `affaan-m/ECC`) terdaftar di `.claude/settings.json`; pasang dengan `/plugin install ecc@ecc` bila perlu |
+| awesome-claude-code | daftar referensi di `docs/awesome-claude-code/` |
 
 ## Hook
 
