@@ -1,0 +1,97 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Word,Poppins ExtraBold,157,&H00FFFFFF,&H00FFFFFF,&H001F1A1D,&H78000000,-1,0,0,0,100,100,0,0,1,4,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.72,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Di rumahku
+Dialogue: 1,0:00:00.72,0:00:01.26,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}ada {\c&H004DD2FA}mesin{\c&H00FFFFFF}
+Dialogue: 1,0:00:01.26,0:00:02.16,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}cuci
+Dialogue: 1,0:00:02.16,0:00:02.42,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Masih
+Dialogue: 1,0:00:02.42,0:00:03.16,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bagus
+Dialogue: 1,0:00:03.30,0:00:03.94,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}tapi Ibu
+Dialogue: 1,0:00:03.94,0:00:04.22,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}malah
+Dialogue: 1,0:00:04.22,0:00:04.48,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bayar
+Dialogue: 1,0:00:04.48,0:00:04.86,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}orang
+Dialogue: 1,0:00:04.86,0:00:05.12,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}buat
+Dialogue: 1,0:00:05.12,0:00:06.14,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}mencuci{\c&H00FFFFFF}
+Dialogue: 1,0:00:06.14,0:00:06.36,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Tiap
+Dialogue: 1,0:00:06.36,0:00:07.30,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Sabtu Ibu
+Dialogue: 1,0:00:07.30,0:00:07.50,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bawa
+Dialogue: 1,0:00:07.50,0:00:08.16,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}cucian ke
+Dialogue: 1,0:00:08.16,0:00:08.32,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}Laundry{\c&H00FFFFFF}
+Dialogue: 1,0:00:08.32,0:00:08.92,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Wangi Bu
+Dialogue: 1,0:00:08.92,0:00:10.44,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Rah {\c&H004DD2FA}Rp6500{\c&H00FFFFFF}
+Dialogue: 1,0:00:10.44,0:00:11.96,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}sekilo Aku
+Dialogue: 1,0:00:11.96,0:00:12.24,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}sempat
+Dialogue: 1,0:00:12.24,0:00:12.66,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}curiga
+Dialogue: 1,0:00:12.66,0:00:13.14,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}mesinnya
+Dialogue: 1,0:00:13.14,0:00:14.14,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}rusak{\c&H00FFFFFF} Aku
+Dialogue: 1,0:00:14.14,0:00:14.92,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}colok
+Dialogue: 1,0:00:14.92,0:00:15.72,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Menyala
+Dialogue: 1,0:00:15.72,0:00:16.58,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Berputar
+Dialogue: 1,0:00:16.58,0:00:17.74,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Normal Ibu
+Dialogue: 1,0:00:17.74,0:00:18.04,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}selalu
+Dialogue: 1,0:00:18.04,0:00:18.80,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bilang
+Dialogue: 1,0:00:18.80,0:00:19.68,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}dipisah ya
+Dialogue: 1,0:00:19.68,0:00:20.58,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}tiga{\c&H00FFFFFF} plastik
+Dialogue: 1,0:00:20.58,0:00:21.26,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}padahal
+Dialogue: 1,0:00:21.26,0:00:21.72,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}isinya
+Dialogue: 1,0:00:21.72,0:00:22.04,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}baju
+Dialogue: 1,0:00:22.04,0:00:23.00,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}yang sama
+Dialogue: 1,0:00:23.00,0:00:23.48,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Ibu-ibu
+Dialogue: 1,0:00:23.48,0:00:23.80,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}arisan{\c&H00FFFFFF}
+Dialogue: 1,0:00:23.80,0:00:24.06,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}juga
+Dialogue: 1,0:00:24.06,0:00:24.64,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}antre di
+Dialogue: 1,0:00:24.64,0:00:25.38,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}sana
+Dialogue: 1,0:00:25.38,0:00:25.92,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Semuanya
+Dialogue: 1,0:00:25.92,0:00:26.22,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bawa
+Dialogue: 1,0:00:26.22,0:00:26.46,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}tiga{\c&H00FFFFFF}
+Dialogue: 1,0:00:26.46,0:00:26.98,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}plastik
+Dialogue: 1,0:00:26.98,0:00:27.64,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Semuanya
+Dialogue: 1,0:00:27.64,0:00:28.30,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bilang
+Dialogue: 1,0:00:28.30,0:00:29.40,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}dipisah ya
+Dialogue: 1,0:00:29.40,0:00:30.24,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Menempel di
+Dialogue: 1,0:00:30.24,0:00:31.08,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}dinding
+Dialogue: 1,0:00:31.08,0:00:31.38,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}kertas
+Dialogue: 1,0:00:31.38,0:00:31.70,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}dari
+Dialogue: 1,0:00:31.70,0:00:32.64,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}koperasi{\c&H00FFFFFF}
+Dialogue: 1,0:00:32.64,0:00:32.96,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Syarat
+Dialogue: 1,0:00:32.96,0:00:33.40,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}pinjaman
+Dialogue: 1,0:00:33.40,0:00:34.14,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}modal
+Dialogue: 1,0:00:34.14,0:00:35.14,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}minimal {\c&H004DD2FA}90{\c&H00FFFFFF}
+Dialogue: 1,0:00:35.14,0:00:35.56,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}nota
+Dialogue: 1,0:00:35.56,0:00:36.91,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}sebulan Bu
+Dialogue: 1,0:00:36.91,0:00:37.32,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Rah baru
+Dialogue: 1,0:00:37.32,0:00:37.80,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}buka 2
+Dialogue: 1,0:00:37.80,0:00:38.62,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bulan
+Dialogue: 1,0:00:38.62,0:00:39.04,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Notanya
+Dialogue: 1,0:00:39.04,0:00:39.36,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}selalu
+Dialogue: 1,0:00:39.36,0:00:40.18,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}kurang
+Dialogue: 1,0:00:40.18,0:00:40.76,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}Rupanya{\c&H00FFFFFF}
+Dialogue: 1,0:00:40.76,0:00:41.16,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}satu
+Dialogue: 1,0:00:41.16,0:00:41.88,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}plastik itu
+Dialogue: 1,0:00:41.88,0:00:42.14,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}satu
+Dialogue: 1,0:00:42.14,0:00:43.38,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}nota 10
+Dialogue: 1,0:00:43.38,0:00:44.26,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Ibu 3
+Dialogue: 1,0:00:44.26,0:00:45.22,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}plastik 4
+Dialogue: 1,0:00:45.22,0:00:46.52,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Sabtu {\c&H004DD2FA}120{\c&H00FFFFFF}
+Dialogue: 1,0:00:46.52,0:00:47.74,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}nota
+Dialogue: 1,0:00:47.76,0:00:48.74,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}Jadi Ibu
+Dialogue: 1,0:00:48.74,0:00:49.00,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bukan
+Dialogue: 1,0:00:49.00,0:00:49.30,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bayar
+Dialogue: 1,0:00:49.30,0:00:49.60,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}orang
+Dialogue: 1,0:00:49.60,0:00:49.88,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}buat
+Dialogue: 1,0:00:49.88,0:00:51.08,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}mencuci{\c&H00FFFFFF} Ibu
+Dialogue: 1,0:00:51.08,0:00:51.60,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}bayar
+Dialogue: 1,0:00:51.60,0:00:52.00,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}supaya
+Dialogue: 1,0:00:52.00,0:00:52.46,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}temannya
+Dialogue: 1,0:00:52.46,0:00:52.68,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}tidak
+Dialogue: 1,0:00:52.68,0:00:53.70,Word,,0,0,0,,{\an5\pos(540,1344)\blur3\fad(0,60)\fscx72\fscy72\t(0,50,\fscx100\fscy100)}{\c&H004DD2FA}tutup{\c&H00FFFFFF}

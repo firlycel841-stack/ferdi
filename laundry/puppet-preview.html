@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>V9 puppet preview</title>
+<style>body{margin:0;background:#2b2b30;color:#eee;font:14px sans-serif}canvas{display:block;margin:0 auto;background:#d9d4cc;max-width:100vw;max-height:100vh;object-fit:contain}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// V9 character QC sheet (2D vector puppets measured from the three reference videos).
+//   puppet-preview.html                 -> lineup (front) + 3/4 + back + expression row
+//   puppet-preview.html?cast=ibuKos&cam=close&expr=surprised&view=q&dir=-1&arms=hip,point
+//   puppet-preview.html?specfile=./cast.json   -> V9.8: the STORY's own CAST (JSON: one spec, or { name: spec, ... }); also ?spec=<url-encoded JSON>
+//   puppet-preview.html?src=./kit/engine/puppet2d.js  (module path; default ./web/puppet2d.js, then ../engine/puppet2d.js)
+const P = new URLSearchParams(location.search);
+let M;
+for (const src of [P.get('src'), './web/puppet2d.js', '../engine/puppet2d.js'].filter(Boolean)) { try { M = await import(src); break; } catch (e) { /* try next */ } }
+if (!M) { document.body.textContent = 'puppet2d.js not found (?src=...)'; throw new Error('no puppet2d'); }
+const { drawPuppet, CAST_EXAMPLES: C, EXPR } = M;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const bg = () => { const gr = g.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, '#e9e4da'); gr.addColorStop(1, '#bdb6aa'); g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height); };
+let story = null;   // V9.8: the story's own cast, built new for this video (CAST_EXAMPLES are format examples only)
+try { const raw = P.get('spec') ? JSON.parse(P.get('spec')) : (P.get('specfile') ? await (await fetch(P.get('specfile'))).json() : null);
+  if (raw) story = ('build' in raw || 'skin' in raw || 'shirt' in raw) ? { story: raw } : raw; } catch (e) { document.body.textContent = 'spec/specfile unreadable: ' + e.message; throw e; }
+const cast = P.get('cast'), arms = (P.get('arms') ?? 'down,down').split(',');
+const pose = { expr: P.get('expr') ?? undefined, view: P.get('view') ?? 'front', dir: Number(P.get('dir') ?? 1), armL: arms[0], armR: arms[1] ?? arms[0], prop: P.get('prop') ?? undefined, sweat: P.has('sweat') };
+if (story) { // lineup of the story's characters: front / 3-4 / back rows + an expression row for the first one
+  const names = Object.keys(story); cv.width = Math.max(900, 230 * names.length + 40); cv.height = 1500; bg();
+  names.forEach((n, i) => { drawPuppet(g, story[n], { armL: 'down', armR: 'down' }, { k: 82, ox: 110 + i * 222, oy: 70, shadow: true });
+    drawPuppet(g, story[n], { view: 'q', dir: i % 2 ? -1 : 1 }, { k: 82, ox: 110 + i * 222, oy: 360, shadow: true }); drawPuppet(g, story[n], { view: 'back' }, { k: 82, ox: 110 + i * 222, oy: 650, shadow: true }); });
+  const ex = Object.keys(EXPR); ex.forEach((e, i) => drawPuppet(g, story[names[0]], { expr: e }, { k: 120, ox: 90 + (i % 7) * 250, oy: 940 + Math.floor(i / 7) * 400 }));
+} else if (cast && P.get('cam') === 'close') { // close-up, head ~60 % of the frame width (reference framing)
+  cv.width = 720; cv.height = 1280; /* QC preview sheet only, not the output format (1080x1920) */ bg(); drawPuppet(g, C[cast], pose, { k: 430, ox: 360, oy: 330, shadow: false });
+} else if (cast) {
+  cv.width = 720; cv.height = 1280; bg(); drawPuppet(g, C[cast], pose, { k: 330, ox: 360, oy: 300, shadow: true });
+} else {
+  const names = Object.keys(C); cv.width = 1800; cv.height = 1500; bg();
+  names.forEach((n, i) => drawPuppet(g, C[n], { armL: 'down', armR: 'down' }, { k: 82, ox: 110 + i * 222, oy: 70, shadow: true }));
+  const views = [['ibuKerudung', { view: 'q', dir: 1, armR: 'point', expr: 'talk' }], ['bapakPeci', { view: 'q', dir: -1, armL: 'hip', armR: 'hip', expr: 'angry' }], ['pemuda', { view: 'back' }], ['ibuMuda', { view: 'back' }],
+    ['anakKos', { armL: 'mouth', expr: 'laugh' }], ['ibuKos', { armR: 'phone', prop: 'phone', expr: 'suspicious' }], ['gadis', { armL: 'hold', armR: 'hold', prop: 'bucket', expr: 'smile' }], ['nenek', { armL: 'clasp', armR: 'clasp', expr: 'smile' }]];
+  views.forEach(([n, p], i) => drawPuppet(g, C[n], p, { k: 82, ox: 110 + i * 222, oy: 360, shadow: true }));
+  const ex = Object.keys(EXPR); ex.forEach((e, i) => drawPuppet(g, C[i % 2 ? 'pemuda' : 'ibuKos'], { expr: e }, { k: 120, ox: 90 + (i % 7) * 250, oy: 700 + Math.floor(i / 7) * 400 }));
+  g.fillStyle = '#222'; g.font = '22px sans-serif'; ex.forEach((e, i) => g.fillText(e, 40 + (i % 7) * 250, 690 + Math.floor(i / 7) * 400));
+}
+window.ready = true;
+</script></body></html>
