@@ -3,5 +3,43 @@
     "claude-code-plugins": {
       "source": { "source": "github", "repo": "anthropics/claude-code" }
     }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/caveman/caveman-activate.js\"", "timeout": 30, "statusMessage": "Loading caveman mode..." }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/ponytail/ponytail-activate.js\"", "timeout": 15, "statusMessage": "Loading ponytail mode..." }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/caveman/caveman-activate.js\" --subagent", "timeout": 30, "statusMessage": "Loading caveman mode for subagent..." },
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/ponytail/ponytail-subagent.js\"", "timeout": 15, "statusMessage": "Loading ponytail mode..." }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/caveman/caveman-mode-tracker.js\"", "timeout": 30, "statusMessage": "Tracking caveman mode..." },
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/ponytail/ponytail-mode-tracker.js\"", "timeout": 15, "statusMessage": "Tracking ponytail mode..." }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v node >/dev/null 2>&1 || exit 0; node \"$CLAUDE_PROJECT_DIR/.claude/caveman/caveman-stats.js\" --record", "timeout": 5, "statusMessage": "Recording caveman stats..." }
+        ]
+      }
+    ]
   }
 }

@@ -10,4 +10,12 @@ Repo ini berisi skill Claude Code tingkat proyek. Skill di `.claude/skills/` oto
 | archify | `archify`, `archify-pr` |
 | claude-code | marketplace `claude-code-plugins` terdaftar di `.claude/settings.json`; pasang plugin lewat `/plugin` |
 
-Hook bawaan caveman dan ponytail (mode selalu aktif, statistik, task board) tidak dipasang; skill-nya dipanggil manual, misalnya `/caveman` atau `/ponytail`.
+## Hook
+
+Hook caveman dan ponytail terpasang lewat `.claude/settings.json` (butuh `node`; tanpa node, hook dilewati diam-diam):
+
+- `.claude/caveman/` — mode caveman aktif tiap sesi dan subagent, pelacak `/caveman ...`, statistik di akhir sesi.
+- `.claude/ponytail/` — mode ponytail aktif tiap sesi dan subagent, pelacak `/ponytail ...`.
+- `.claude/agents/` — subagent `cavecrew-*` yang dipakai skill `cavecrew`.
+
+Matikan per sesi dengan `stop caveman` / `stop ponytail` (atau `normal mode`). Band/task board ponytail tidak dipasang.
